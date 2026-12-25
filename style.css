@@ -1,0 +1,303 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 1.1vw;
+    background-color: #191724;
+}
+main{
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+     "leftShoulder . rightShoulder"
+     "leftControl centerZone rightZone";
+}
+#leftControl{
+    grid-area: leftControl;
+    margin-left: 3%;
+}
+#centerZone{
+    grid-area: centerZone;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 12vh;
+    align-items: center;
+}
+#rightZone{
+    gap: 8%;
+    grid-area: rightZone;
+}
+#leftControl, #rightZone{
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+#leftShoulder{
+    grid-area: leftShoulder;
+    padding-top: 5%;
+    padding-left: 3%;
+    display: flex;
+    gap: 1.5vw;
+    align-items: center;
+}
+#rightShoulder{
+    grid-area: rightShoulder;
+    padding-top: 5%;
+    padding-right: 3%;
+    display: flex;
+    gap: 1.5vw;
+    align-items: center;
+    justify-content: flex-end;
+}
+#LB, #LT, #RB, #RT{
+    width: 5vw;
+    height: 4.5vw;
+    background-color: #343149;
+    color: #00f5ff;
+    border: 0.1vw solid #514D69;
+    border-radius: 0.6vw;
+    font-size: 1vw;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+#LB:hover, #LT:hover, #RB:hover, #RT:hover{
+    scale: 1.04;
+    box-shadow: 0 0 0.5vw rgba(0, 245, 255, 0.5);
+}
+#LB:active, #LT:active, #RB:active, #RT:active{
+    scale: 0.97;
+    box-shadow: 0 0 0.5vw rgba(0, 245, 255, 0.1);
+}
+#leftJoystick, #rightJoystick{
+    width: 80%;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    background-color: #343149;
+    border: 0.15vw solid #514D69;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 1.2vw rgba(0, 245, 255, 0.08);
+    transition: 0.2s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+}
+#leftJoystick:hover, #rightJoystick:hover{
+    box-shadow: 0 0 1.2vw rgba(0, 245, 255, 0.5);
+    scale: 1.04;
+}
+#leftJoystick{
+    grid-row: 1;
+    grid-column: 1;
+}
+#rightJoystick{
+    grid-column: 1;
+    grid-row: 2;
+}
+#leftStick, #rightStick{
+    width: 45%;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    background-color: #514D69;
+    border: 0.15vw solid #00f5ff;
+    box-shadow: inset 0.3vw 0.3vw 0.8vw #191724, 0.2vw 0.2vw 0.6vw #11101a;
+}
+#dPad{
+    width: 60%;
+    aspect-ratio: 1/1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-row: 2;
+    grid-column: 2;
+}
+#up{
+    grid-column: 2;
+    grid-row: 1;
+}
+#down{
+    grid-column: 2;
+    grid-row: 3;
+}
+#left{
+    grid-column: 1;
+    grid-row: 2;
+}
+#right{
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#up, #down, #right, #left{
+    background-color: #343149;
+    border: 0.1vw solid #514D69;
+    border-radius: 0.5vw;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    color: #00f5ff;
+    transition: 0.2s ease;
+}
+#up:hover, #down:hover, #right:hover, #left:hover{
+    box-shadow: 0 0 0.5vw rgba(0, 245, 255, 0.5);
+    scale: 1.04;
+}
+#up:active, #down:active, #right:active, #left:active{
+    scale: 0.97;
+    box-shadow: 0 0 0.5vw rgba(0, 245, 255, 0.1);
+}
+#centerButtons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw;
+}
+#branding{
+    font-size: 2.2vw;
+    margin: 3vh;
+    color: #00f5ff;
+    font-weight: bold;
+    letter-spacing: 0.3vw;
+    text-shadow: 0 0 0.8vw rgba(0, 245, 255, 0.5);
+}
+#view, #menu{
+    width: 5vw;
+    height: 5vh;
+    background-color: #514d69;
+    color: #00f5ff;
+    border: 0.1vw solid #514D69;
+    border-radius: 0.5vw;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 0.8vw rgba(0, 245, 255, 0.18);
+    transition: 0.2s ease;
+}
+#view:hover, #menu:hover{
+    box-shadow: 0 0 3vw rgba(0, 245, 255, 0.5);
+    scale: 1.04;
+}
+#view:active, #menu:active{
+    box-shadow: 0 0 1.5vw rgba(0, 245, 255, 0.18);
+    scale: 0.97;
+}
+#buttons{
+    display: grid;
+    aspect-ratio: 1/1;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-column: 2;
+    grid-row: 1;
+}
+#Y{
+    grid-column: 2;
+    grid-row: 1;
+}
+#X{
+    grid-column: 1;
+    grid-row: 2;
+}
+#B{
+    grid-column: 3;
+    grid-row: 2;
+}
+#A{
+    grid-column: 2;
+    grid-row: 3;
+}
+#A, #B, #X, #Y{
+    border-radius: 50%;
+    width: 5vw;
+    background-color: #343149;
+    border: 0.15vw solid #514D69;
+    font-size: 1.4vw;
+    font-weight: bold;
+    cursor: pointer;
+    aspect-ratio: 1/1;
+}
+#A{
+    color: #35D05B;
+    box-shadow: 0 0 1vw rgba(16, 124, 16, 0.35);
+    transition: 0.2s ease;
+}
+#A:hover{
+    box-shadow: 0 0 1vw rgba(16, 124, 16, 0.75);
+    scale: 1.04;
+}
+#A:active{
+    box-shadow: 0 0 1vw rgba(16, 124, 16, 0.35);
+    scale: 0.97;
+}
+#B{
+    color: #e74856;
+    box-shadow: 0 0 1vw rgba(231, 72, 86, 0.35);
+    transition: 0.2s ease;
+}
+#B:hover{
+    box-shadow: 0 0 1vw rgba(231, 72, 86, 0.75);
+    scale: 1.04;
+}
+#B:active{
+    box-shadow: 0 0 1vw rgba(231, 72, 86, 0.35);
+    scale: 0.97;
+}
+#X{
+    color: #36A9FF;
+    box-shadow: 0 0 1vw rgba(0, 120, 212, 0.35);
+    transition: 0.2s ease;
+}
+#X:hover{
+    box-shadow: 0 0 1vw rgba(0, 120, 212, 0.75);
+    scale: 1.04;
+}
+#X:active{
+    box-shadow: 0 0 1vw rgba(0, 120, 212, 0.35);
+    scale: 0.97;
+}
+#Y{
+    color: #F2C811;
+    box-shadow: 0 0 1vw rgba(242, 200, 17, 0.35);
+    transition: 0.2s ease;
+}
+#Y:hover{
+    box-shadow: 0 0 1vw rgba(242, 200, 17, 0.75);
+    scale: 1.04;
+}
+#Y:active{
+    box-shadow: 0 0 1vw rgba(242, 200, 17, 0.35);
+    scale: 0.97;
+}
+#lFillBar, #rFillBar{
+    top: 0;
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    background-color: #00f5ff;
+    transition: width 0.2s ease;
+    z-index: -1;
+}
+#lFillBar{
+    left: 0;
+}
+#rFillBar{
+    left: auto;
+    right: 0;
+}
+#LT, #RT{
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
